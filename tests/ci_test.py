@@ -1,4 +1,4 @@
 
 
-def ci_test() :
+def test_ci_works() :
     assert True
