@@ -1,17 +1,22 @@
-[project]
+[tool.poetry]
 name = "ai-engine"
 version = "0.1.0"
 description = ""
-authors = [
-    {name = "keroro7729",email = "keroro06108@gmail.com"}
-]
+authors = ["keroro7729 <keroro06108@gmail.com>"]
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = [
-]
-
-[tool.poetry]
 packages = [{ include = "ai_engine", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+
+fastapi = "^0.128.0"
+pydantic-settings = "^2.12.0"
+uvicorn = "^0.40.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+black = "^24.0.0"
+ruff = "^0.3.0"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

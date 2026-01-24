@@ -1,0 +1,10 @@
+from fastapi import APIRouter
+from ai_engine.api.v1.endpoints import health
+
+router = APIRouter()
+
+router.include_router(
+    health.router,
+    prefix="/health",
+    tags=["health"]
+)
