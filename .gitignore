@@ -10,9 +10,6 @@ venv/
 ENV/
 env/
 
-Poetry
-poetry.lock
-
 빌드 / 패키징
 build/
 dist/
