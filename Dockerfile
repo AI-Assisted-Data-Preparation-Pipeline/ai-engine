@@ -1,28 +1,34 @@
-FROM python:3.11-slim
-
-WORKDIR /app
-
-# 필수 OS 패키지 설치
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential curl git \
-    && rm -rf /var/lib/apt/lists/*
+# Python 람다 함수를 위한 Dockerfile(Linux/ARM64)
+FROM python:3.12.3
 
 # Poetry 설치
-RUN curl -sSL https://install.python-poetry.org | python3 - --version 1.7.1
-ENV PATH="/root/.local/bin:$PATH"
+RUN pip install -U poetry
 
-# 프로젝트 파일 먼저 복사 (pyproject.toml)
-COPY pyproject.toml poetry.lock* /app/
+# 경로 정의
+WORKDIR /workdir
 
-# Poetry system-wide install
-RUN poetry install --no-root --no-dev --no-interaction --no-ansi
+# 로컬에 있는 pyproject.toml, poetry.lock 파일을 컨테이너로 복사
+COPY poetry.lock pyproject.toml /workdir/
 
-# 소스 복사
-COPY src/ai_engine /app/src/ai_engine
+# Poetry를 이용하여 의존성 설치 
+RUN poetry config virtualenvs.create false \
+ && poetry install --no-root --no-interaction 
 
-# PYTHONPATH 설정
-ENV PYTHONPATH=/app/src
+# 로컬에 있는 소스코드를 컨테이너로 복사
+COPY . /workdir
 
-EXPOSE 8000
+# Python 경로 설정
+ENV PYTHONPATH=/usr/local/bin/python3.12
 
-CMD ["python", "-m", "uvicorn", "ai_engine.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Poetry 바이너리 권한 확인 및 설정
+RUN chmod +x /usr/local/bin/poetry
+
+# Poetry가 설치된 Python을 사용하도록 설정
+RUN sed -i '1s|^.*$|#!/usr/local/bin/python3.12|' /usr/local/bin/poetry
+
+# 권한과 바이너리 위치 확인
+RUN ls -l /usr/local/bin/poetry
+
+WORKDIR /workdir/app
+CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+ 
