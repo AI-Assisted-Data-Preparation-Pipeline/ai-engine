@@ -30,5 +30,5 @@ RUN sed -i '1s|^.*$|#!/usr/local/bin/python3.12|' /usr/local/bin/poetry
 RUN ls -l /usr/local/bin/poetry
 
 WORKDIR /workdir/app
-CMD ["poetry", "run", "uvicorn", "ai_engine:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["poetry", "run", "uvicorn", "ai_engine.main:app", "--host", "0.0.0.0", "--port", "8000"]
  
