@@ -17,5 +17,5 @@ jobs:
           password: ${{ secrets.DEV_SERVER_PASSWORD }}
           port: ${{ secrets.DEV_SERVER_SSH_PORT }}
           script: |
-            cd ~/jw/preparation_pipeline/infra-deploy
+            cd ~/infra-deploy
             ./deploy-dev.sh
