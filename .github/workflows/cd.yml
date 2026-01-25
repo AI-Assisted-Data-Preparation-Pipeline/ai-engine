@@ -18,4 +18,5 @@ jobs:
           port: ${{ secrets.DEV_SERVER_SSH_PORT }}
           script: |
             cd ~/infra-deploy
+            chmod +x deploy-dev.sh
             ./deploy-dev.sh
