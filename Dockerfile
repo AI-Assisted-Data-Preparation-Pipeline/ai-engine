@@ -18,7 +18,7 @@ RUN poetry config virtualenvs.create false \
 COPY . /workdir
 
 # Python 경로 설정
-ENV PYTHONPATH=/usr/local/bin/python3.12
+ENV PYTHONPATH=/workdir/src
 
 # Poetry 바이너리 권한 확인 및 설정
 RUN chmod +x /usr/local/bin/poetry
