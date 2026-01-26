@@ -8,7 +8,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: SSH to dev server & run deploy
         uses: appleboy/ssh-action@v0.1.9
         with:

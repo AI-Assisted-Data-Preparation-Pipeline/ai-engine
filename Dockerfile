@@ -1,34 +1,19 @@
-# Python 람다 함수를 위한 Dockerfile(Linux/ARM64)
-FROM python:3.12.3
+FROM python:3.11-slim
 
-# Poetry 설치
-RUN pip install -U poetry
+RUN apt-get update \
+ && apt-get install -y curl \
+ && rm -rf /var/lib/apt/lists/*
 
-# 경로 정의
-WORKDIR /workdir
+WORKDIR /app
 
-# 로컬에 있는 pyproject.toml, poetry.lock 파일을 컨테이너로 복사
-COPY poetry.lock pyproject.toml /workdir/
 
-# Poetry를 이용하여 의존성 설치 
-RUN poetry config virtualenvs.create false \
- && poetry install --no-root --no-interaction 
+COPY pyproject.toml poetry.lock ./
+RUN pip install poetry \
+&& poetry config virtualenvs.create false \
+&& poetry install --only main --no-interaction
 
-# 로컬에 있는 소스코드를 컨테이너로 복사
-COPY . /workdir
 
-# Python 경로 설정
-ENV PYTHONPATH=/workdir/src
+COPY app ./app
 
-# Poetry 바이너리 권한 확인 및 설정
-RUN chmod +x /usr/local/bin/poetry
 
-# Poetry가 설치된 Python을 사용하도록 설정
-RUN sed -i '1s|^.*$|#!/usr/local/bin/python3.12|' /usr/local/bin/poetry
-
-# 권한과 바이너리 위치 확인
-RUN ls -l /usr/local/bin/poetry
-
-WORKDIR /workdir/app
-CMD ["poetry", "run", "uvicorn", "ai_engine.main:app", "--host", "0.0.0.0", "--port", "8000"]
- 
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
