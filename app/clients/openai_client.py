@@ -1,8 +1,8 @@
 from openai import OpenAI
 from typing import List, Dict, Optional, Any
 import logging
+import os
 
-from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -13,10 +13,11 @@ class OpenAIClient:
         *,
         model: str = "gpt-4o-mini",
     ):
-        if not settings.OPENAI_API_KEY:
+        self.api_key = os.getenv("OPENAI_API_KEY")
+        if not self.api_key:
             raise RuntimeError("OPENAI_API_KEY is not set")
 
-        self.client = OpenAI(api_key=settings.OPENAI_API_KEY)
+        self.client = OpenAI(api_key=self.api_key)
         self.model = model
 
         logger.info(
@@ -31,9 +32,6 @@ class OpenAIClient:
         input_text: str,
         model: Optional[str] = None,
     ) -> str:
-        """
-        Responses API를 단순 텍스트 생성처럼 사용
-        """
         response = self.client.responses.create(
             model=model or self.model,
             input=input_text,
@@ -70,10 +68,6 @@ class OpenAIClient:
         tools: List[Dict[str, Any]],
         model: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """
-        tool / function call 기반 응답
-        (아직 실행은 안 하고 결과만 반환)
-        """
         response = self.client.responses.create(
             model=model or self.model,
             input=input_text,
