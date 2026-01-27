@@ -1,11 +1,12 @@
 from openai import OpenAI
 from typing import List, Dict, Optional, Any
 import logging
+from dotenv import load_dotenv
 import os
 
 
 logger = logging.getLogger(__name__)
-
+load_dotenv()
 
 class OpenAIClient:
     def __init__(
